@@ -1,0 +1,5 @@
+model,pr_auc_cv_walkforward,pr_auc_val,roc_auc_val,fit_seconds
+Régression logistique,0.0939,0.1868,0.6475,4.4
+HistGradientBoosting,0.0781,0.1402,0.5896,11.3
+Random Forest,0.0652,0.1637,0.5897,29.3
+Baseline (majoritaire),0.0645,0.1065,0.5,2.4

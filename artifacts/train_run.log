@@ -1,0 +1,50 @@
+== EDA ==
+  41188 lignes, 4640 positifs (11.27%)
+  figure -> artifacts\figures\eda_target_and_month.png
+  figure -> artifacts\figures\eda_segments.png
+  figure -> artifacts\figures\eda_correlations.png
+  figure -> artifacts\figures\eda_drift.png
+
+== Préparation ==
+  train=28831 (5.6% positifs)  valid=6178 (10.7%)  test=6179 (38.5%)
+  21 features | eta=0.056 | et_v=0.107 | et_t=0.385
+
+== Modélisation (sélection par CV walk-forward sur train) ==
+  Baseline (majoritaire): PR-AUC CV walk-forward = 0.0645
+  Baseline (majoritaire)   PR-AUC(val)=0.1065  ROC-AUC(val)=0.5000  (2.4s)
+  Régression logistique: PR-AUC CV walk-forward = 0.0939
+  Régression logistique    PR-AUC(val)=0.1868  ROC-AUC(val)=0.6475  (4.4s)
+  Random Forest: meilleurs params {'clf__n_estimators': 300, 'clf__min_samples_leaf': 2, 'clf__max_features': 0.3}
+  Random Forest: PR-AUC CV walk-forward = 0.0652
+  Random Forest            PR-AUC(val)=0.1637  ROC-AUC(val)=0.5897  (29.3s)
+  HistGradientBoosting: meilleurs params {'clf__max_leaf_nodes': 31, 'clf__max_iter': 200, 'clf__learning_rate': 0.03, 'clf__l2_regularization': 1.0}
+  HistGradientBoosting: PR-AUC CV walk-forward = 0.0781
+  HistGradientBoosting     PR-AUC(val)=0.1402  ROC-AUC(val)=0.5896  (11.3s)
+
+== Meilleur modèle : Régression logistique ==
+  seuil profit max = 0.13 | seuil budget top 20 % = 0.141
+  test: PR-AUC=0.4485 ROC-AUC=0.5648 P=0.4551 R=0.2365 lift@10%=1.34x
+
+== Interprétabilité ==
+        feature  importance      std
+     pdays_days    0.079019 0.002064
+    nr.employed    0.068553 0.006910
+          month    0.019626 0.001893
+   emp.var.rate    0.012522 0.007397
+  cons.conf.idx    0.008860 0.005315
+        contact    0.006049 0.000815
+            job    0.003694 0.000931
+       poutcome    0.002704 0.000511
+    day_of_week    0.002666 0.000382
+campaign_capped    0.000511 0.000172
+
+== Contrôle : split aléatoire stratifié ==
+  Régression logistique: PR-AUC CV walk-forward = 0.4350
+  aléatoire: PR-AUC=0.4632 ROC-AUC=0.8039
+
+== Démonstration de la fuite (avec duration) ==
+  avec duration: PR-AUC=0.4606 ROC-AUC=0.8313 (vs 0.4485 / 0.5648 sans)
+
+  modèle -> artifacts/models/best_model.joblib
+  métriques -> artifacts/results/metrics.json
+  durée totale 54.6s
